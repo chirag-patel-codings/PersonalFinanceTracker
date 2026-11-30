@@ -15,6 +15,7 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class AccountController : Controller
     {
+
         private readonly IAccountRepository _accountRepository;
         private readonly IPlaidService _plaidService;
         private readonly ulong _currentUserId;
@@ -29,9 +30,9 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Index page!!!
         [Authorize]
         [HttpGet("/accounts")]
-        // Index page!!!
         public ActionResult Index(string? connString)
         {
 
@@ -40,10 +41,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         [Authorize]
         [HttpPost("/accounts")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         public IActionResult Index([FromBody] JsonObject payload, string? connString)
         {
 
@@ -75,10 +76,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified account record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified account record for display on screen!!!
         public IActionResult GetAccount([FromBody] dynamic getAccountDataFor, string? connString = null)
         {
 
@@ -90,14 +91,14 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Account!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Account!!!
         public IActionResult SaveAccount([FromBody] Account account, string? connString = null)
         {
             
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
             if (ModelState.IsValid)
             {
                 account.UserId = _currentUserId;
@@ -117,7 +118,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
-        
+
+        // Delete the account record
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -137,6 +139,7 @@ namespace PersonalFinanceTracker.Controllers
             
         }
 
+
         // Plaid - Start
 
         // Creates Temporary Token that remains valid for 30 minutes.
@@ -145,7 +148,9 @@ namespace PersonalFinanceTracker.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateLinkToken()
         {
+
             return await  _plaidService.CreatePlaidLinkTokenAsync(_currentUserId); // existingAccessToken will be null
+        
         }
 
 
@@ -199,6 +204,6 @@ namespace PersonalFinanceTracker.Controllers
 
         // Plaid - End
 
-
     }
+
 }

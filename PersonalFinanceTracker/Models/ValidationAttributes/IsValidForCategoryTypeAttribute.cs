@@ -3,6 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalFinanceTracker.Models.ValidationAttributes
 {
+
+    // Validates if the amount value is valid for the type of category
     [AttributeUsage(AttributeTargets.Property)]
     public class IsValidForCategoryTypeAttribute : ValidationAttribute
     {

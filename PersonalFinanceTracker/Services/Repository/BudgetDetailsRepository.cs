@@ -24,9 +24,11 @@ namespace PersonalFinanceTracker.Services.Repository
             _factory = factory;
         }
 
-        
+
+        // Gets all the budget details for the user.
         public IEnumerable<BudgetDetails>? GetBudgetDetails(ulong userId, DateOnly budgetDetailsStartDate, DateOnly budgetDetailsEndDate, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -40,11 +42,14 @@ namespace PersonalFinanceTracker.Services.Repository
                            parameters,
                            commandType: CommandType.StoredProcedure
                           );
+
         }
 
-        // Updates existing budget detail or creates a new entry!!!
+
+        // Updates existing budget detail or creates a new entry (single record)!!!
         public bool SaveBudgetDetails(BudgetDetails budget, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -61,10 +66,14 @@ namespace PersonalFinanceTracker.Services.Repository
                       );
 
             return parameters.Get<int>("total_effected_records") > 0 ? true : false;
+
         }
 
+
+        // Deletes the budget detail (single record)!
         public bool DeleteBudgetDetails(ulong userId, string budgetId, string budgetDateDigits, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -81,6 +90,7 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
             return parameters.Get<int>("total_deleted_records") > 0 ? true : false;
+
         }
 
     }

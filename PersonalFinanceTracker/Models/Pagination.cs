@@ -1,5 +1,6 @@
 ﻿namespace PersonalFinanceTracker.Models
 {
+    // to be used for "Pagination" on all the record displaying pages
     public class Pagination
     {
         public int PageSize { get; set; } = 25;     // Total Number of records per page

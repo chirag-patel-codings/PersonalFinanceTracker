@@ -11,6 +11,7 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class RecurringController : Controller
     {
+
         private readonly IRecurringRepository _recurringRepository;
         private readonly ITransactionRepository _transactionRepository;
         private readonly ulong _currentUserId;
@@ -27,9 +28,9 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Index page!!!
         [Authorize]
         [HttpGet("/transactions/recurring")]
-        // Index page!!!
         public IActionResult Index(string? connString)
         {
 
@@ -38,10 +39,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...
         [Authorize]
         [HttpPost("/transactions/recurring")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...
         public IActionResult Index([FromBody] JsonObject payload, string? connString)
         {
 
@@ -106,10 +107,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified recurring record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified recurring record for display on screen!!!
         public IActionResult GetRecurring([FromBody] dynamic getRecurringDataFor, string? connString = null)
         {
 
@@ -121,13 +122,13 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Recurring!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Recurring!!!
         public IActionResult SaveRecurring([FromBody] Recurring recurring, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
             
             if (ModelState.IsValid)
             {
@@ -150,13 +151,14 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Delete Recurring record / series
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult DeleteRecurring([FromBody] JsonObject payload, string? connString = null)
         {
-            // dynamic deleteRecurringDataFor
-
+            
             bool deleteSeries = payload["deleteSeries"]?.ToString().ToLower() == "true";
             string recurringId = payload["recurringId"]?.ToString();
 
@@ -170,5 +172,7 @@ namespace PersonalFinanceTracker.Controllers
             }
 
         }
+
     }
+
 }

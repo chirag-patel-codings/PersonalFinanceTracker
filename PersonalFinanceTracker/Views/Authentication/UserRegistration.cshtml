@@ -93,6 +93,7 @@
     }
 
     <script>
+
         $(document).ready(function () {
 
             const passwordInput = document.getElementById('Password');
@@ -104,10 +105,10 @@
                 // Toggle the type attribute
                 if (passwordInput.type === 'password') {
                     passwordInput.type = 'text';
-                    this.innerHTML = '<span class="material-symbols-outlined-password">disabled_visible</span>'; // Changes to monkey emoji
+                    this.innerHTML = '<span class="material-symbols-outlined-password">disabled_visible</span>'; // Changes to hide password
                 } else {
                     passwordInput.type = 'password';
-                    this.innerHTML = '<span class="material-symbols-outlined-password">visibility</span>'; // Changes back to eye emoji
+                    this.innerHTML = '<span class="material-symbols-outlined-password">visibility</span>';       // Changes back to show password
                 }
             });
 
@@ -115,10 +116,10 @@
                 // Toggle the type attribute
                 if (confirmPasswordInput.type === 'password') {
                     confirmPasswordInput.type = 'text';
-                    this.innerHTML = '<span class="material-symbols-outlined-password">disabled_visible</span>'; // Changes to monkey emoji
+                    this.innerHTML = '<span class="material-symbols-outlined-password">disabled_visible</span>'; // Changes to hide password
                 } else {
                     confirmPasswordInput.type = 'password';
-                    this.innerHTML = '<span class="material-symbols-outlined-password">visibility</span>'; // Changes back to eye emoji
+                    this.innerHTML = '<span class="material-symbols-outlined-password">visibility</span>';       // Changes back to show password
                 }
             });
 
@@ -133,6 +134,7 @@
             // Fetch the active form element
             var $form = $("form");
 
+
             // Ensure the unobtrusive validator settings are built and ready
             if ($form.data("validator")) {
 
@@ -146,14 +148,14 @@
                     $(element).valid();
                 };
 
-
                 $form.data("validator").settings.onfocusout = function (element) {
                     // If this specific element uses remote validation, clear its cached memory
                     $(element).removeData("previousValue");
-                    // Now safely trigger the fresh AJAX verification check
+                    // Trigger the fresh AJAX verification check
                     $(element).valid();
                 };
             }
+
         });
     </script>
 

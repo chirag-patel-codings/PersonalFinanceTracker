@@ -28,10 +28,12 @@ using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext
  */
 namespace PersonalFinanceTrackerTests
 {
+
     [TestFixture]
     [NonParallelizable]
     public class ReportControllerIntegrationTests : HttpTestBase
     {
+
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
@@ -44,7 +46,6 @@ namespace PersonalFinanceTrackerTests
         {
 
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -82,6 +83,7 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+        
         [TearDown]
         public void TearDown()
         {
@@ -290,7 +292,6 @@ namespace PersonalFinanceTrackerTests
         [TestCase("2000-01-01", "2050-12-31", "IncomeExpense", (byte)2, null)]
         [TestCase("2000-01-01", "2050-12-31", "NetWorth", (byte)2, null)]
         [TestCase("2000-01-01", "2050-12-31", "Goal", (byte)2, null)]
-        
         public async Task ReportsGetReport_AuthenticatedRequest_ReturnsOk
             (DateOnly reportStartDate, DateOnly reportEndDate, string reportName, byte reportInterval, string? tagId)
         {

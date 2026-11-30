@@ -20,6 +20,7 @@ namespace PersonalFinanceTracker.Services.Repository
             _factory = factory;
         }
 
+
         // Gets the IncomeExpense, NetWorth, Goal Report records
         public IEnumerable<Report> GetReport(ulong userId, string reportName, DateOnly startDate, DateOnly endDate, byte reportInterval, string? tagId, string connString)
         {
@@ -63,7 +64,8 @@ namespace PersonalFinanceTracker.Services.Repository
                            commandType: CommandType.StoredProcedure
                           );
 
-
         }
+    
     }
+
 }

@@ -25,7 +25,7 @@ namespace PersonalFinanceTracker.Services.Repository
             _factory = factory;
         }
 
-        // Completed
+
         // Gets the total number of (transaction) recurring records.
         public int GetTotalNoOfRecords(ulong userId, string? connString)
         {
@@ -40,7 +40,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-        // Completed
+
         // Gets the records between a sequence of supplied 'recStartNumber' and 'recEndNumber'
         public IEnumerable<TransactionRule>? GetTransactionRules(ulong userId, int recStartNumber, int recEndNumber, string? connString)
         {
@@ -60,7 +60,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-        // Completed
+
         // Gets Single TransactionRules Record based on supplied transactionId
         public TransactionRule? GetTransactionRule(ulong userId, string transactionRuleId, string? connString)
         {
@@ -85,10 +85,11 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-        // Completed
+
         // Saves a single record in the Transaction Repeats & TransactionRules Schedules table
         public bool SaveTransactionRule(TransactionRule transactionRulesRecord, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -115,7 +116,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-        // completed
+
         // Deletes a TransactionRules by supplied userId and transactionId
         public bool DeleteTransactionRule(ulong userId, string transactionRulesId, string? connString)
         {
@@ -137,6 +138,6 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-
     }
+
 }

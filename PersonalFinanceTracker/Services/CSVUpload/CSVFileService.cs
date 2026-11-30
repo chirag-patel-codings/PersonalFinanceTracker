@@ -5,6 +5,8 @@ using System.Threading.Tasks.Sources;
 
 namespace PersonalFinanceTracker.Services.CSVUpload
 {
+
+    // This class provides the data validations and extractions services for CSV Files
     public static class CSVFileService
     {
         public static string FolderContentRootPath = "";
@@ -30,6 +32,7 @@ namespace PersonalFinanceTracker.Services.CSVUpload
 
         }
 
+
         // Save the CSV data File as ("Current User's UserId Name") to current user's upload folder
         public static void UploadCSVFile(ulong userId, IFormFile file)
         {
@@ -46,6 +49,7 @@ namespace PersonalFinanceTracker.Services.CSVUpload
             }
 
         }
+
 
         // Get the CSV Contents
         public static (List<string[]>? contents, string? errorMessage) GetCSVFileContent(ulong userId)
@@ -134,6 +138,7 @@ namespace PersonalFinanceTracker.Services.CSVUpload
 
         }
 
+
         // Checks for empty or more than required fields!!!
         private static (bool result, string? errorMessage) IsAValidCSVFile(string filePath)
         {
@@ -166,8 +171,9 @@ namespace PersonalFinanceTracker.Services.CSVUpload
 
             return (true, null);
 
-          }
+        }
 
+        
         // Delete all the existing CSV files 
         public static void DeleteExistingCsvFiles(string folderPath)
         {
@@ -180,6 +186,7 @@ namespace PersonalFinanceTracker.Services.CSVUpload
             }
 
         }
+
 
         // Single field that contains comma, must be single/double quoted
         // dataRowLine: can be a single field value or the whole row that contains more than one comma-separated fields 

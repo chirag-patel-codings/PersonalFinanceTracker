@@ -13,6 +13,7 @@ namespace PersonalFinanceTracker.Controllers
     
     public class TagController : Controller
     {
+
         private readonly ITagRepository _tagRepository;
         private readonly ulong _currentUserId;
         public TagController(IHttpContextAccessor httpContextAccessor, ITagRepository tagRepository)
@@ -79,13 +80,14 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
         // Update or Add New Tag!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult SaveTag([FromBody] Tag tag, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
 
             if (ModelState.IsValid)
             {
@@ -108,6 +110,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Delete Tag record
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -126,5 +130,7 @@ namespace PersonalFinanceTracker.Controllers
             }
 
         }
+
     }
+
 }

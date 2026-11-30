@@ -91,6 +91,7 @@ namespace PersonalFinanceTracker.Services.Repository
             return _conn.QuerySingle<Recurring>(sql, new { UserId = userId, RecurringId = ulong.Parse(transactionRecurringId) });
         }
 
+        
         // Saves a single record in the Transaction Repeats & Recurring Schedules table
         public bool SaveRecurring(Recurring transactionRecurringRecord, string? connString)
         {

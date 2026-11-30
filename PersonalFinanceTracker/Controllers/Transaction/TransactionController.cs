@@ -16,10 +16,9 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class TransactionController : Controller
     {
+
         private readonly ITransactionRepository _transactionRepository;
-
         private readonly IBulkImportTemplateRepository _bulkImportTemplateRepository;
-
         private readonly IBulkUploadService _bulkUploadService;
         private readonly ulong _currentUserId;
         private readonly string _userCurrencyCode, _userCurrencySymbol;
@@ -37,9 +36,9 @@ namespace PersonalFinanceTracker.Controllers
 
 #region TRANSACTIONS
 
+        // Index page!!!
         [Authorize]
         [HttpGet("/transactions")]
-        // Index page!!!
         public IActionResult Index(string? connString)
         {
 
@@ -48,10 +47,12 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // First request returns total no of records and data filter options list while consicutive requests
+        // returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...
+
         [Authorize]
         [HttpPost("/transactions")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...
         public IActionResult Index([FromBody] JsonObject payload, string? connString)
         {
 
@@ -95,11 +96,13 @@ namespace PersonalFinanceTracker.Controllers
                                                     new ListOption(1, "Manual"),    // 1 = manual, 2 = CSV upload, 3 = auto (Bank)
                                                     new ListOption(3, "Auto"),
                                                 };
+                
                 transactionTypeList = new List<ListOption>()
                                                 {
                                                     new ListOption(0, "All"),
                                                     new ListOption(2, "Recurring")
                                                 };
+                
                 transactionRepeatIntervalList = new List<ListOption>()
                                                 {
                                                     new ListOption(1, "Weekly"),
@@ -125,7 +128,6 @@ namespace PersonalFinanceTracker.Controllers
 
             transactions = _transactionRepository.GetTransactions(_currentUserId, transactionFilter, pagination.RecordStartNumber, pagination.RecordEndNumber, connString);
 
-
             if (isFirstRequest)
             {
                 return Ok(new { transactions, pagination, categoriesList, accountsList, tagsList, goalsList, transactionCategorizationList, transactionTypeList, transactionRepeatIntervalList, userCurrencyDetails });
@@ -138,10 +140,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified transaction record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified transaction record for display on screen!!!
         public IActionResult GetTransaction([FromBody] dynamic getTransactionDataFor, string? connString = null)
         {
 
@@ -153,13 +155,13 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Transaction!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Transaction!!!
         public IActionResult SaveTransaction([FromBody] TransactionDataModel transaction, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
 
             if (ModelState.IsValid)
             {
@@ -182,6 +184,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Delete the transaction record
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -206,10 +210,11 @@ namespace PersonalFinanceTracker.Controllers
 
 #region BULKUPLOAD
 
+
+        // Saves the csv file to the server and retruns the data to client for validations!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Saves the csv file to the server and retruns the data to client for validations!
         public IActionResult UploadCsvFileAndGetContents(IFormFile file)
         {
 
@@ -237,10 +242,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Saves the uploaded CSV File data to the database!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Saves the uploaded CSV File data to the database!
         public IActionResult ImportCsvFileData([FromBody] BulkImportTemplate bulkImportTemplate, string? connString = null)
         {
             
@@ -268,10 +273,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified bulk import template record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified bulk import template record for display on screen!!!
         public IActionResult GetBulkImportTemplate([FromBody] dynamic getBulkImportTemplateDataFor, string? connString = null)
         {
 
@@ -282,27 +287,28 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Gets all the Bulk Import Templates for the current user from a 'Post' request...
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets all the Bulk Import Templates for the current user from a 'Post' request...
         public IActionResult GetBulkImportTemplateNames(string? connString = null)
         {
 
             var bulkImportTemplateNames = _bulkImportTemplateRepository.GetBulkImportTemplateNames(_currentUserId, connString);
 
-            // Wrap it in an object so it serializes as { "bulkImportTemplates": [...] }
             return Ok(new { bulkImportTemplateNames });
 
         }
 
+
+        // Update or Add New BulkImportTemplate!!!
+        // PAGINATION  TO BE  DONE FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Transaction!!!
         public IActionResult SaveBulkImportTemplate([FromBody] BulkImportTemplate bulkImportTemplate, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
 
             if (ModelState.IsValid)
             {
@@ -326,6 +332,7 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Delete BulkImportTemplate record!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]

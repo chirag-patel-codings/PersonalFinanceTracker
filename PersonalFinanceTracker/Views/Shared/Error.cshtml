@@ -7,12 +7,12 @@
 <div class="container text-center my-5 py-5">
     <div class="row justify-content-center">
         <div class="col-md-7">
-            <!-- 1. Display the dynamic HTTP status code -->
+            <!-- Display the dynamic HTTP status code -->
             <h1 class="display-1 fw-bold @(Model.StatusCode == 404 ? "text-secondary" : "text-danger")">
                 @Model.StatusCode
             </h1>
 
-            <!-- 2. Display the dynamic user message -->
+            <!-- Display the dynamic user message -->
             <h2 class="h4 text-muted mb-4">@Model.ErrorMessage</h2>
 
             <div class="alert alert-warning text-start my-4 p-4">
@@ -24,7 +24,7 @@
                 </ul>
             </div>
 
-            <!-- 3. Display the technical tracking ID for debugging -->
+            <!-- Display the technical tracking ID for debugging -->
             @if (Model.ShowRequestId)
             {
                 <div class="bg-light border rounded p-2 mb-4">

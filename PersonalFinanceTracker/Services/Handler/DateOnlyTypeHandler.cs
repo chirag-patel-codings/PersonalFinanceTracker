@@ -13,8 +13,8 @@ namespace PersonalFinanceTracker.Services.Handler
         public override void SetValue(IDbDataParameter parameter, DateOnly value)
         {
             /*
-            parameter.DbType = DbType.Date; // Force correct SQL type
-            parameter.Value = value.ToDateTime(TimeOnly.MinValue);
+                parameter.DbType = DbType.Date; // Force correct SQL type
+                parameter.Value = value.ToDateTime(TimeOnly.MinValue);
             */
 
             var p = (MySqlParameter)parameter;

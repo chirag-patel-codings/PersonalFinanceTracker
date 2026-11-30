@@ -9,6 +9,7 @@ namespace PersonalFinanceTracker.Controllers.Errors
 {
     public class ErrorHandlerController : Controller
     {
+
         // Declare the private field for logging.
         private readonly ILogger<ErrorHandlerController> _logger;
 
@@ -65,5 +66,7 @@ namespace PersonalFinanceTracker.Controllers.Errors
             return View("Error", model);
 
         }
+
     }
+
 }

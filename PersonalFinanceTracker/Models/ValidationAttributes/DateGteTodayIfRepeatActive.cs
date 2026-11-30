@@ -3,7 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalFinanceTracker.Models.ValidationAttributes
 {
-    
+
+    // Validation for date value must be today or later if transaction repeat is active.
     public class DateGteTodayIfRepeatActiveAttribute : ValidationAttribute
     {
         public string RepeatFlagProperty { get; }

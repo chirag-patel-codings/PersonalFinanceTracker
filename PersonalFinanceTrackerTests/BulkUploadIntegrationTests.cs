@@ -41,11 +41,12 @@ namespace PersonalFinanceTrackerTests
         private bool _areDummyDataInsertedForCSVBulkUploadTest = false;
         IDbConnection _tempConnection;
 
+        
         [SetUp]
         public void Setup()
         {
-            // (Instantiate a standalone connection factory just for this lookup)
 
+            // (Instantiate a standalone connection factory just for this lookup)
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -77,7 +78,6 @@ namespace PersonalFinanceTrackerTests
 
             }
                 
-            
             // Initialize the WebApplicationFactory with the fetched user ID
             _factory = new CustomWithConfigurationWebApplicationFactory(_userId);
 
@@ -85,6 +85,7 @@ namespace PersonalFinanceTrackerTests
             _client = _factory.CreateClient();
             
         }
+
 
         [TearDown]
         public void TearDown()
@@ -369,6 +370,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+
         [Test, Order(6)]
         public async Task BulkUploadsGetBulkImportTemplate_AuthenticatedRequest_ReturnsTransactionsBulkUploadRecord()
         {
@@ -414,13 +416,14 @@ namespace PersonalFinanceTrackerTests
             
         }
 
-        [Test, Order(7)]
+
         /*
          *  
          *  When a bulk import template is deleted:
          *  a single record from Import Templates is deleted!
          *  
          */
+        [Test, Order(7)]
         public async Task BulkUploadsDeleteBulkImportTemplate_AuthenticatedRequest_DeletesTransactionsBulkUploadRecord()
         {
 
@@ -496,7 +499,6 @@ namespace PersonalFinanceTrackerTests
             Assert.That(messageElement.GetString(), Is.EqualTo(expectedErrorMessage));
 
         }
-
 
 
         [Test, Order(9)]
@@ -585,7 +587,6 @@ namespace PersonalFinanceTrackerTests
         [TestCase("TEST_DATA_VALID_1.CSV")]
         [TestCase("TEST_DATA_VALID_2.CSV")]
         [TestCase("TEST_DATA_VALID_3.CSV")] // Must be last test as cleans up the data!!!
-
         public async Task BulkUploadsUploadCsvFileAndGetContents_AuthenticatedRequest_ReturnsOkAndInsertsData
             (string csvFileName)
         {

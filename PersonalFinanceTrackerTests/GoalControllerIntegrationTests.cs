@@ -27,15 +27,18 @@ using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext
  */
 namespace PersonalFinanceTrackerTests
 {
+
     [TestFixture]
     [NonParallelizable]
     public class GoalControllerIntegrationTests : HttpTestBase
     {
+        
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
         private Goal? _goalRecord = null;
         IDbConnection _tempConnection;
+
 
         [SetUp]
         public void Setup()
@@ -109,9 +112,11 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+        
         [TearDown]
         public void TearDown()
         {
+
             _tempConnection?.Close();
             _tempConnection?.Dispose();
 
@@ -287,7 +292,6 @@ namespace PersonalFinanceTrackerTests
         // GoalType
         [TestCase("", null, null, "From_Test_Goal_Name", "From_Test_Goal_Description", null, 400, "GoalType", "Please provide the type of goal!")]
         [TestCase(null, null, null, "From_Test_Goal_Name", "From_Test_Goal_Description", null, 400, "GoalType", "Please provide the type of goal!")]
-
         // GoalName
         [TestCase("", null, 1, "", "From_Test_Goal_Description", null, 400, "GoalName", "Goal name is required!")]
         [TestCase(null, null, 1, "", "From_Test_Goal_Description", null, 400, "GoalName", "Goal name is required!")]
@@ -295,7 +299,6 @@ namespace PersonalFinanceTrackerTests
         [TestCase(null, null, 1, "     ", "From_Test_Goal_Description", null, 400, "GoalName", "Goal name is required!")]
         [TestCase("", null, 1, "This Goal Name is more than 100 characters long to test the max length for the goal name value.......", "From_Test_Goal_Description", null, 400, "GoalName", "Goal name should not be more than 100 characters long!")]
         [TestCase(null, null, 1, "This Goal Name is more than 100 characters long to test the max length for the goal name value.......", "From_Test_Goal_Description", null, 400, "GoalName", "Goal name should not be more than 100 characters long!")]
-
         // GoalDescription
         [TestCase("", null, 1, "From_Test_Goal_Name", "This Goal Description is more than 255 characters long to test the max length for the goal description...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...", null, 400, "GoalDescription", "Goal description should not be more than 255 characters long!")]
         [TestCase(null, null, 1, "From_Test_Goal_Name", "This Goal Description is more than 255 characters long to test the max length for the goal description...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...", null, 400, "GoalDescription", "Goal description should not be more than 255 characters long!")]
@@ -461,6 +464,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+
         [Test, Order(8)]
         public async Task GoalsGetGoal_AuthenticatedRequest_ReturnsGoalRecord()
         {
@@ -508,7 +512,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-        [Test, Order(9)]
+
         /*
          *  
          *  When a goal is deleted:
@@ -519,6 +523,7 @@ namespace PersonalFinanceTrackerTests
          *  pft_goals: the record with specific goal_id is deleted.
          *  
          */
+        [Test, Order(9)]
         public async Task GoalsDeleteGoal_AuthenticatedRequest_DeletesGoalRecord()
         {
 

@@ -25,6 +25,7 @@ namespace PersonalFinanceTracker.Services.Repository
         
         public IEnumerable<Budget>? GetBudgetSettings(ulong userId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -36,11 +37,14 @@ namespace PersonalFinanceTracker.Services.Repository
                            parameters,
                            commandType: CommandType.StoredProcedure
                           );
+
         }
+
 
         // Updates existing budget detail or creates a new entry!!!
         public bool SaveBudgetSettings(Budget budget, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -59,6 +63,7 @@ namespace PersonalFinanceTracker.Services.Repository
                       );
 
             return parameters.Get<int>("total_effected_records") > 0 ? true : false;
+
         }
 
     }

@@ -26,7 +26,6 @@ namespace PersonalFinanceTracker.Services.Repository
     {
         
         private readonly IDbConnectionFactory _factory;
-
         private readonly ITransactionRuleService _transactionRuleService;   
         public TransactionRepository(IDbConnectionFactory factory, ITransactionRuleService transactionRuleService)
         {
@@ -38,6 +37,7 @@ namespace PersonalFinanceTracker.Services.Repository
         // Gets the total number of transaction records. MUST BE CALLED UPON EVERY FILTER CHANGE!!!
         public int GetTotalNoOfRecords(ulong userId, TransactionFilter transactionQueryFilter, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -56,20 +56,13 @@ namespace PersonalFinanceTracker.Services.Repository
         // Gets the records between a sequence of supplied 'recStartNumber' and 'recEndNumber'
         public IEnumerable<TransactionDataModel>? GetTransactions(ulong userId, TransactionFilter transactionQueryFilter, int recStartNumber, int recEndNumber, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
             // Initialize DynamicParameters
             var parameters = PrepareTransactionQueryParameters(userId, transactionQueryFilter, recStartNumber, recEndNumber);
             
-            /******************************************************************
-            // To be removed after debug!!!
-
-            parameters.ParameterNames.ToList().ForEach(n =>
-                    Debug.WriteLine($"{n} = {parameters.Get<object>(n)}"));
-
-            /******************************************************************/
-
             return _conn.Query<TransactionDataModel>("sp_pft_get_transactions_or_records_count",
                            parameters,
                            commandType: CommandType.StoredProcedure
@@ -83,6 +76,7 @@ namespace PersonalFinanceTracker.Services.Repository
         // Also, values from pft_trasactions_repeats table will be null as transaction_id would never be same in the pft_trasactions_repeats. (As that record will be moved to the pft_transactions table as a new record with a different transaction_id)
         public TransactionDataModel? GetTransaction(ulong userId, string transactionId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -106,7 +100,9 @@ namespace PersonalFinanceTracker.Services.Repository
                          "  AND t.transaction_id = @TransactionId;";
 
             return _conn.QuerySingle<TransactionDataModel>(sql, new { UserId = userId, TransactionId = ulong.Parse(transactionId) });
+        
         }
+
 
         // Saves a single record in the transaction table (if it's a repeat tranasction then: also creates a new entry in the 'repeat' tables
         public bool SaveTransaction(TransactionDataModel transactionRecord, string? connString)
@@ -165,6 +161,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+        
         // Prepares the 'sp_pft_get_transactions_or_records_count' stored procedure parameters to get the transaction data or transaction data count for the current filter...
         private DynamicParameters PrepareTransactionQueryParameters(ulong userId, TransactionFilter transactionQueryFilter, int? recStartNumber, int? recEndNumber)
         {
@@ -185,11 +182,14 @@ namespace PersonalFinanceTracker.Services.Repository
             // parameters.Add("total_records_count", direction: ParameterDirection.Output);
 
             return parameters;
+
         }
+
 
         // Gets the list of Categories, tags, accounts & goals
         public IEnumerable<ListOptionStringId> GetSelectOptionsDataFor(ulong userId, string selectFor, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -228,12 +228,14 @@ namespace PersonalFinanceTracker.Services.Repository
             string sql = $"SELECT CAST(t.{idColumn} AS CHAR) AS listOptionId, t.{nameColumn} AS listOptionName{ (typeColumn != "" ? ", " + typeColumn + " AS listOptionType" : "" ) } FROM {tableName} t WHERE t.user_id = @UserId{(selectFor == "accounts" ? " AND plaid_is_account_active = '1'" : "")};";
 
             return _conn.Query<ListOptionStringId>(sql, new { UserId = userId });
+
         }
 
 
         // Gets the 'Uncategorized' category id for the current user
         public ulong GetDefaultCateogryId(ulong userId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -243,12 +245,14 @@ namespace PersonalFinanceTracker.Services.Repository
                           "  AND c.category_name = 'Uncategorized';";
 
             return _conn.ExecuteScalar<ulong>(sql, new { UserId = userId });
+
         }
 
 
         // Returns ONLY CSV and Bank Transactions (for Rules Assignment). Manual entries are eliminiated!
         public IEnumerable<TransactionDataModel> GetCSVAndBankLinkTransactionsForUser(ulong userID, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -270,9 +274,11 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+
         // Updates the single transaction record that has been changed by rule
         public void UpdateTransactionRecordFromRule(ulong userID, TransactionDataModel transaction, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -284,10 +290,10 @@ namespace PersonalFinanceTracker.Services.Repository
                            "AND t.transaction_id = @TransactionID";
 
             int totalNumberOfRecordsUpdated = _conn.Execute(sql, new { UserId = userID, CategoryID = transaction.CategoryId, GoalID = transaction.GoalId, TransactionDescription = transaction.TransactionDescription, TransactionID = transaction.TransactionId });
+        
         }
 
 
-        // Complete
         // For the each record (as list item of string array), it would create a transaction record, applies the rules and validates against Attributes.
         // If validation fails for any record, none of the record will be inserted and error will be retruned to client with details.
         // If rule matches then it would be applied, otherwise record will have default category!
@@ -365,6 +371,5 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
         
-
     }
 }

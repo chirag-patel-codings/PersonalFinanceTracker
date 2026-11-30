@@ -12,6 +12,7 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class BudgetController : Controller
     {
+
         private readonly IBudgetDetailsRepository _budgetDetailsRepository;
         private readonly IBudgetRepository _budgetRepository;
         private readonly ulong _currentUserId;
@@ -43,10 +44,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns the records between the BudgetDetailsStartDate and BudgetDetailsEndDate from a 'Post' request...Subsequent after Index page!!
         [Authorize]
         [HttpPost("/budgets")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the BudgetDetailsStartDate and BudgetDetailsEndDate from a 'Post' request...Subsequent after Index page!!
         public IActionResult Index([FromBody] BudgetDetailsFilter budgetDetailsFilter, string? connString)
         {
 
@@ -66,13 +67,13 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Budget!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Budget!!!
         public IActionResult SaveBudget([FromBody] BudgetDetails budgetDetails, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
 
             if (ModelState.IsValid)
             {
@@ -97,6 +98,7 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Delete the budget detail record
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -122,10 +124,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns all the budget settings for the current user
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Returns all the budget settings for the current user
         public IActionResult GetBudgetSettings(string? connString)
         {
 
@@ -135,15 +137,14 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Save Budget Settings!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Save Budget Settings!!!
         public IActionResult SaveBudgetSettings([FromBody] Budget budget, string? connString = null)
         {
             
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
-
             if (ModelState.IsValid)
             {
 
@@ -166,4 +167,5 @@ namespace PersonalFinanceTracker.Controllers
         }
 
     }
+
 }

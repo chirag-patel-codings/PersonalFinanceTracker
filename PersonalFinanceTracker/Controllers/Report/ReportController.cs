@@ -13,6 +13,7 @@ namespace PersonalFinanceTracker.Controllers
     
     public class ReportController : Controller
     {
+
         private readonly IReportRepository _reportRepository;
         private readonly ITransactionRepository _transactionRepository;
         private readonly ulong _currentUserId;
@@ -39,6 +40,7 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
         // Returns the User's Currency Details and Tags lists!!!
         [Authorize]
         [HttpPost]
@@ -53,6 +55,7 @@ namespace PersonalFinanceTracker.Controllers
             return Ok(new { tagsList, userCurrencyDetails });
 
         }
+
 
         // Gets the specified report record for display on screen!!!
         [Authorize]
@@ -73,6 +76,6 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
-        
     }
+
 }

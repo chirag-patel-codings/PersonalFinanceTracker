@@ -2,6 +2,7 @@ namespace PersonalFinanceTracker.Models
 {
     public class ErrorViewModel
     {
+
         // Process ID / Trace Identifier Details on the server 
         public string? RequestId { get; set; }
 
@@ -13,5 +14,6 @@ namespace PersonalFinanceTracker.Models
 
         // For Error Message
         public string? ErrorMessage { get; set; }
+
     }
 }

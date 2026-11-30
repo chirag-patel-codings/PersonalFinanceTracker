@@ -3,6 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalFinanceTracker.Models.ValidationAttributes
 {
+
+    // Validates the requirement for the amount value when "Exact Value" is selected for the rule
     [AttributeUsage(AttributeTargets.Property)]
     public class RequiredIfAttribute : ValidationAttribute
     {

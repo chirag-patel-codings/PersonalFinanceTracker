@@ -39,16 +39,14 @@ namespace PersonalFinanceTrackerTests
         private string? _businessIncomeCategoryId = null;
         private string? _educationCategoryId = null;
         private Transaction? _transactionRecord = null;
-
-        private (string[] accountIds, string[] categoryIds, string[] goalIds, string[] tagIds) _lists = new(new string[] { }, new string[] { }, new string[] { }, new string[] { });
         IDbConnection _tempConnection;
 
 
         [SetUp]
         public void Setup()
         {
-            // (Instantiate a standalone connection factory just for this lookup)
 
+            // (Instantiate a standalone connection factory just for this lookup)
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -95,6 +93,7 @@ namespace PersonalFinanceTrackerTests
         [TearDown]
         public void TearDown()
         {
+
             _tempConnection?.Close();
             _tempConnection?.Dispose();
 
@@ -296,27 +295,22 @@ namespace PersonalFinanceTrackerTests
         // transactionDate + isTransactionRepeatActive
         [TestCase("", "0001-01-01", "Test Transaction Description", 150, "123", "123", null, null, (byte) 1, (byte)1, "1", null, (byte) 1, (byte)1, null, 400, "TransactionDate", "The date must be today or greater to generate a transaction recurrings!")]
         [TestCase(null, "0001-01-01", "Test Transaction Description", 150, "123", "123", null, null, (byte) 1, (byte)1, "1", null, (byte) 1, (byte)1, null, 400, "TransactionDate", "The date must be today or greater to generate a transaction recurrings!")]
-
         // transactionDescription
         [TestCase("", "0001-01-01", "", 150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, null, 400, "TransactionDescription", "Please provide transaction description!")]
         [TestCase(null, "0001-01-01", "", 150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, null, 400, "TransactionDescription", "Please provide transaction description!")]
         [TestCase("", "0001-01-01", "This transaction description is more than 255 characters long...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah......", 150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, null, 400, "TransactionDescription", "Transaction description should not be more than 255 characters long!")]
         [TestCase(null, "0001-01-01", "This transaction description is more than 255 characters long...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah......", 150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, null, 400, "TransactionDescription", "Transaction description should not be more than 255 characters long!")]
-        
         // transactionAmount
         [TestCase("", "0001-01-01", "Test Transaction Description", 150, "123", "123", null, null, (byte)1, (byte)1, "-1", null, (byte)0, (byte)1, "0001-01-01", 400, "TransactionAmount", "For expense type of category, amount should be negative(-) otherwise positive(+).")]
         [TestCase(null, "0001-01-01", "Test Transaction Description", 150, "123", "123", null, null, (byte)1, (byte)1, "-1", null, (byte)0, (byte)1, "0001-01-01", 400, "TransactionAmount", "For expense type of category, amount should be negative(-) otherwise positive(+).")]
         [TestCase("", "0001-01-01", "Test Transaction Description", -150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, "0001-01-01", 400, "TransactionAmount", "For expense type of category, amount should be negative(-) otherwise positive(+).")]
         [TestCase(null, "0001-01-01", "Test Transaction Description", -150, "123", "123", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, "0001-01-01", 400, "TransactionAmount", "For expense type of category, amount should be negative(-) otherwise positive(+).")]
-
         // accountId
         [TestCase("", "0001-01-01", "Test Transaction Description", 150, "", "123", null, null, (byte)1, (byte)1, "-1", null, (byte)0, (byte)1, "0001-01-01", 400, "AccountId", "Please provide account id!")]
         [TestCase(null, "0001-01-01", "Test Transaction Description", 150, "", "123", null, null, (byte)1, (byte)1, "-1", null, (byte)0, (byte)1, "0001-01-01", 400, "AccountId", "Please provide account id!")]
-
         // categoryId
         [TestCase("", "0001-01-01", "Test Transaction Description", 150, "123", "", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, "0001-01-01", 400, "CategoryId", "Please provide category id!")]
         [TestCase(null, "0001-01-01", "Test Transaction Description", 150, "123", "", null, null, (byte)1, (byte)1, "1", null, (byte)0, (byte)1, "0001-01-01", 400, "CategoryId", "Please provide category id!")]
-
         public async Task TransactionsSaveTransaction_AuthenticatedRequest_ReturnsBadRequestForModelValidationErrors
             (string? transactionId, DateOnly transactionDate, string transactionDescription, double transactionAmount, string accountId, string categoryId, string? goalId, string? tagId, byte transactionCategorization, byte transactionType, string? categoryType, int? transactionRepeatId, byte? isTransactionRepeatActive, byte? transactionRepeatInterval, DateOnly? transactionRepeatEndDate, int expectedStatusCode, string failedValidationPropertyName, string? expectedErrorMessage)
         {
@@ -600,7 +594,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-        [Test, Order(9)]
+
         /*
          *  
          *  When a transaction record is deleted:
@@ -608,6 +602,7 @@ namespace PersonalFinanceTrackerTests
          *    A single record from pft_transactions table is deleted for the user  
          *  
          */
+        [Test, Order(9)]
         public async Task TransactionsDeleteTransaction_AuthenticatedRequest_DeletesTransactionRecord()
         {
 
@@ -704,4 +699,3 @@ namespace PersonalFinanceTrackerTests
     }
 
 }
-

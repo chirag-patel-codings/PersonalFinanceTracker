@@ -13,27 +13,32 @@ namespace PersonalFinanceTracker.Services.Repository
 {
     public class TagRepository : ITagRepository
     {
+
         private readonly IDbConnectionFactory _factory;
         public TagRepository(IDbConnectionFactory factory)
         {
             _factory = factory;
         }
 
+
         // Returns the total number of tag records in 'pft_tags' table for the current logged-in user
         public int GetTotalNoOfRecords(ulong userId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
             string sql = "SELECT COUNT(tag_id) FROM pft_tags WHERE user_id = @UserId";
 
             return _conn.ExecuteScalar<int>(sql, new { UserId = userId });
+
         }
 
 
         // Gets Single Tag Record based on supplied tagId
         public Tag? GetTag(ulong userId, string tagId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -47,12 +52,14 @@ namespace PersonalFinanceTracker.Services.Repository
                          "  AND t.tag_id = @TagId;";
 
             return _conn.QuerySingle<Tag>(sql, new { UserId = userId, TagId = ulong.Parse(tagId) });
+
         }
 
 
         // Gets the records between a sequence of supplied 'recStartNumber' and 'recEndNumber'
         public IEnumerable<Tag>? GetTags(ulong userId, int recStartNumber, int recEndNumber, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -66,12 +73,14 @@ namespace PersonalFinanceTracker.Services.Repository
                            parameters,
                            commandType: CommandType.StoredProcedure
                           );
+
         }
 
 
         // Saves a single tag record
         public bool SaveTag(Tag tag, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -91,11 +100,14 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
             return parameters.Get<int>("total_effected_records") > 0 ? true : false;
+
         }
+
 
         // Deletes a Tag by supplied userId and tagId
         public bool DeleteTag(ulong userId, string tagId, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -111,6 +123,7 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
             return parameters.Get<int>("total_deleted_records") > 0 ? true : false;
+
         }
 
         

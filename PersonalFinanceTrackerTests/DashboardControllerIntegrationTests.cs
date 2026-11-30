@@ -44,7 +44,6 @@ namespace PersonalFinanceTrackerTests
         {
 
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -78,6 +77,7 @@ namespace PersonalFinanceTrackerTests
             _client = _factory.CreateClient();
             
         }
+
 
         [TearDown]
         public void TearDown()
@@ -208,7 +208,6 @@ namespace PersonalFinanceTrackerTests
             }
 
         }
-
 
 
         [Test, Order(5)]

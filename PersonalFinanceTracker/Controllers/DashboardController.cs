@@ -11,6 +11,7 @@ namespace PersonalFinanceTracker.Controllers
     [Authorize]
     public class DashboardController : Controller
     {
+
         private readonly IConfiguration _config;
         private readonly IReportRepository _reportRepository;
         IUserRegistrationRepository _userRegistrationRepository;
@@ -30,6 +31,7 @@ namespace PersonalFinanceTracker.Controllers
 
         }
         
+        
         [Authorize]
         public IActionResult Index()
         {
@@ -38,6 +40,7 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+        
         // Returns the SyncFusion License Key & User's Currency Details
         [Authorize]
         [HttpPost]
@@ -53,6 +56,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Gets all the data for all the reports
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -77,6 +82,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Verifies the email through the email link sent to the user!
         [AllowAnonymous]
         [Route("VerifyEmail")]
         public IActionResult VerifyEmail([FromQuery] string? token, string? connString)
@@ -96,6 +103,7 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Displays the Privacy view
         [AllowAnonymous]
         public IActionResult Privacy()
         {
@@ -104,7 +112,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
-        // Gets the Monthly Income-Expense data
+
+        // Gets the Monthly Categorywise Summary data
         private List<Report> GetCategoryWiseSummaryData(DashboardFilter dashboardFilter, string? connString)
         {
 
@@ -113,6 +122,7 @@ namespace PersonalFinanceTracker.Controllers
             return categoryWiseSummary;
 
         }
+
 
         // Gets the Monthly Income-Expense data
         private List<DashboardBarAndLineCharts> GetMonthlyIncomeExpenseData(DashboardFilter dashboardFilter, string? connString) 
@@ -146,6 +156,7 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
         // Gets the Monthly Net Income-Expense data
         private List<DashboardBarAndLineCharts> GetNetIncomeData(DashboardFilter dashboardFilter, string? connString)
         {
@@ -176,6 +187,7 @@ namespace PersonalFinanceTracker.Controllers
             return monthlyNetIncome;
 
         }
+
 
         // Gets the Monthly Net Income-Expense data
         private List<DashboardBarAndLineCharts> GetNetWorthData(DashboardFilter dashboardFilter, string? connString)

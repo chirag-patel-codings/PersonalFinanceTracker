@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 namespace PersonalFinanceTracker.Models.ValidationAttributes
 {
 
+    // Validation for date value must be today or later.
     [AttributeUsage(AttributeTargets.Property)]
     public class DateGteTodayAttribute : ValidationAttribute
     {

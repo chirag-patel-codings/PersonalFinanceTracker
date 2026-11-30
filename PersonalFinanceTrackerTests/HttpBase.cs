@@ -10,6 +10,7 @@ namespace PersonalFinanceTrackerTests
 {
     public class HttpTestBase
     {
+
         // For Server to authenticate. (Part of client request)
         // Before a real browser submits a form or a secure POST request with anti-forgery protection, it needs to hit the server to get a valid validation token and cookie.
         // This helper method simulates that exact browser behavior programmatically.

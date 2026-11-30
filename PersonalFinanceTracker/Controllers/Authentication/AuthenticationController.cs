@@ -32,6 +32,7 @@ namespace PersonalFinanceTracker.Controllers.Authentication
     [Route("auth")]
     public class AuthenticationController : Controller
     {
+
         IDbConnectionFactory _factory;
         IUserRegistrationRepository _userRegistrationRepository;
         IUserRepository _userRepository;
@@ -50,6 +51,10 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
+        /// <summary>
+        /// Login Get Request Action - for user's log-in credentials input!
+        /// </summary>
+        /// <returns></returns>
         [HttpGet("login")]
         [HttpGet("/")]  // Making this default page.
         public IActionResult Login()
@@ -60,6 +65,14 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
+        /// <summary>
+        /// Login Post Request Action - For user's log-in credentials validation.
+        /// If credentials matches, then ClaimsIdentity is generated for Security and transactions data being retrieved from all the linked institutes through Plaid!
+        /// Otherwise, use is redirected to Log-in Page to provide log-in credentials again!
+        /// </summary>
+        /// <param name="userLogInDetails">Retrieves the User's input for "Username" and "Password".</param>
+        /// <param name="connString">null: for production environment and will be provided for test environment.</param>
+        /// <returns></returns>
         [HttpPost("login")]
         public async Task<IActionResult> Login(SessionUser userLogInDetails, string? connString)
         {
@@ -117,6 +130,10 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
+        /// <summary>
+        /// Register Get Request Action - To get user's registration details
+        /// </summary>
+        /// <returns></returns>
         [HttpGet("register")]
         public IActionResult Register()
         {
@@ -125,7 +142,14 @@ namespace PersonalFinanceTracker.Controllers.Authentication
 
         }
 
-        
+
+        /// <summary>
+        /// Register Post Action - To save the user registration details to database.
+        /// Upon successful save of the user registration details, an email is sent to user's supplied email for email-verification.
+        /// </summary>
+        /// <param name="user">Gets the user's registration values.</param>
+        /// <param name="connString">null: for production environment and will be provided for test environment.</param>
+        /// <returns></returns>
         [HttpPost("register")]
         public IActionResult Register(UserRegistration user, string? connString)
         {
@@ -153,6 +177,7 @@ namespace PersonalFinanceTracker.Controllers.Authentication
 
         }
 
+
         // Not implemented yet...
         [HttpGet("accessdenied")]
         public IActionResult AccessDenied()
@@ -162,11 +187,13 @@ namespace PersonalFinanceTracker.Controllers.Authentication
 
         }
 
+
         /// <summary>
-        /// Function for remote validation attribute
+        /// Remote Attribute: Checks if the user with same email exists.
         /// </summary>
         /// <param name="email"></param>
-        /// <returns></returns>
+        /// <param name="connString">null: for production environment and will be provided for test environment.</param>
+        /// <returns>true if user with same email exists otherwise false.</returns>
         /// <remarks>HttpGet("Authentication/UserWithEmailAlreadyExists") has to be like this! So end user can not guess it with 'auth' or trying to access by url</remarks>
         [HttpGet("Authentication/UserWithEmailAlreadyExists")]
         public IActionResult UserWithEmailAlreadyExists(string email, string? connString)
@@ -190,11 +217,13 @@ namespace PersonalFinanceTracker.Controllers.Authentication
 
         }
 
+
         /// <summary>
-        /// Function for remote validation attribute
+        /// Remote Attribute: Checks if the user with same Username exits!
         /// </summary>
-        /// <param name="email"></param>
-        /// <returns></returns>
+        /// <param name="userName">Supplied username</param>
+        /// <param name="connString">null: for production environment and will be provided for test environment.</param>
+        /// <returns>true if user with same username exists otherwise false.</returns>
         [HttpGet("Authentication/UserWithSameUserNameExists")]
         public IActionResult UserWithSameUserNameExists(string userName, string? connString)
         {
@@ -218,7 +247,11 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
-        // on logout button click!!!
+        /// <summary>
+        /// Logout Get Action - Performs sign-out by deleting the authentication ticket (often stored in an encrypted cookie).
+        /// Tells the browser to delete or expire the authentication cookie.
+        /// </summary>
+        /// <returns>Redirects to the "Login" Action of the "Authentication" controller.</returns>
         [HttpGet("/Authentication/Logout")]
         [Authorize]
         public async Task<IActionResult> Logout()
@@ -230,7 +263,11 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
-        // On browser close (Works on Edge but NOT on Chrome. NOT PERFECT BUT WORKS!!!)
+        /// <summary>
+        /// Called when the browser's window is closed without user's signout.
+        /// </summary>
+        /// <returns>OK response for the beacon</returns>
+        /// <remarks>On browser window close (Works on Edge but NOT on Chrome. NOT PERFECT BUT WORKS!!!)</remarks>
         [HttpPost("/Authentication/WindowClosedLogout")]
         [IgnoreAntiforgeryToken]
         public async Task<IActionResult> WindowClosedLogout()
@@ -242,6 +279,10 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         }
 
 
+        /// <summary>
+        /// Clears the Authentication Cookie, Clears the User Principal & Notifies Authentication Handlers.
+        /// </summary>
+        /// <returns></returns>
         private async Task PerformSignOutAsync()
         {
             // Remove the tracking cookie
@@ -249,6 +290,6 @@ namespace PersonalFinanceTracker.Controllers.Authentication
 
         }
 
-
     }
+
 }

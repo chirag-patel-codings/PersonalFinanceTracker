@@ -28,10 +28,12 @@ using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext
  */
 namespace PersonalFinanceTrackerTests
 {
+
     [TestFixture]
     [NonParallelizable]
     public class TagControllerIntegrationTests : HttpTestBase
     {
+
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
@@ -42,8 +44,8 @@ namespace PersonalFinanceTrackerTests
         [SetUp]
         public void Setup()
         {
+            
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -93,9 +95,11 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+        
         [TearDown]
         public void TearDown()
         {
+
             _tempConnection?.Close();
             _tempConnection?.Dispose();
 
@@ -104,6 +108,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         [Test, Order(1)]
         [TestCase("/categories/tags")]
         public async Task TagsAllGetActions_UnAuthenticatedRequests_ReturnsUnauthorizedOrBadRequest
@@ -244,7 +249,6 @@ namespace PersonalFinanceTrackerTests
 
 
         [Test, Order(5)]
-        
         // TagName:
         [TestCase("", null, null, "From_Test_Tag_Description", "#ffffff", (sbyte)1, 400, "TagName", "Tag name is required!")]
         [TestCase("", null, "", "From_Test_Tag_Description", "#ffffff", (sbyte)1, 400, "TagName", "Tag name is required!")]
@@ -254,14 +258,11 @@ namespace PersonalFinanceTrackerTests
         [TestCase(null, null, "", "From_Test_Tag_Description", "#ffffff", (sbyte)1, 400, "TagName", "Tag name is required!")]
         [TestCase("", null, "This Tag Name is more than 100 characters long to test the max length for the tag name value.........", "From_Test_Tag_Description", "#ffffff", (sbyte)1, 400, "TagName", "Tag name should not be more than 100 characters long!")]
         [TestCase(null, null, "This Tag Name is more than 100 characters long to test the max length for the tag name value.........", "From_Test_Tag_Description", "#ffffff", (sbyte)1, 400, "TagName", "Tag name should not be more than 100 characters long!")]
-        
         // TagDescription:
         [TestCase("", null, "From_Test_Tag_Name", "This Tag Description is more than 255 characters long to test the max length for the tag description...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...", "#ffffff", (sbyte)1, 400, "TagDescription", "Tag description should not be more than 255 characters long!")]
         [TestCase(null, null, "From_Test_Tag_Name", "This Tag Description is more than 255 characters long to test the max length for the tag description...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...blah...", "#ffffff", (sbyte)1, 400, "TagDescription", "Tag description should not be more than 255 characters long!")]
-
         [TestCase("", null, "From_Test_Tag_Name", "From_Test_Tag_Description", "#fffffffffffffffffffffffffffffffffffffffffffffffffff", (sbyte)1, 400, "TagColor", "Tag color should not be more than 50 characters long!")]
         [TestCase("", null, "From_Test_Tag_Name", "From_Test_Tag_Institution_Name", "#fffffffffffffffffffffffffffffffffffffffffffffffffff", (sbyte)1, 400, "TagColor", "Tag color should not be more than 50 characters long!")]
-        
         public async Task TagsSaveTag_AuthenticatedRequest_ReturnsBadRequestForModelValidationErrors
             (string? tagId, ulong? userId, string? tagName, string? tagDescription, string? tagColor, sbyte? isTagActive, int expectedStatusCode, string failedValidationPropertyName, string? expectedErrorMessage)
         {
@@ -447,7 +448,6 @@ namespace PersonalFinanceTrackerTests
         }
 
 
-        [Test, Order(9)]
         /*
          *  
          *  When a tag is deleted:
@@ -455,6 +455,7 @@ namespace PersonalFinanceTrackerTests
          *  pft_recurring_schedules: tag_id = null
          *  
          */
+        [Test, Order(9)]
         public async Task TagsDeleteTag_AuthenticatedRequest_DeletesTagRecord()
         {
 

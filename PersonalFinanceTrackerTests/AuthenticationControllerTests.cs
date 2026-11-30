@@ -45,13 +45,13 @@ namespace PersonalFinanceTrackerTests
         private AuthenticationController _controller = null!;
         private IServiceScope _testScope = null!;
         private IDbConnectionFactory _factory = null!;
-
         IDbConnection _connection = null!;
         private IUserRegistrationRepository _userRegistrationRepository = null!;
         private IUserRepository _userRepository = null!;
         private IEmailService _emailService = null!;
         private IPlaidService _plaidService = null;
 
+        
         [OneTimeSetUp]
         public void OneTimeSetup()
         {
@@ -111,9 +111,9 @@ namespace PersonalFinanceTrackerTests
             _plaidService = provider.GetRequiredService<IPlaidService>();
             _controller = provider.GetRequiredService<AuthenticationController>();      // NO HttpContext Services added to this controller instance
 
-            
         }
 
+        
         // Runs in-between every single test
         [SetUp]
         public void Setup()
@@ -132,6 +132,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         // Runs once at the END of all the tests
         [OneTimeTearDown]
         public void OneTimeTeardown()
@@ -142,12 +143,14 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+
         [TearDown]
         public void TearDown()
         {
             _connection.Close();
             _connection.Dispose();
         }
+
 
         /*
         *   THIS TEST MUST RUN BEFORE ANY OTHER TESTS
@@ -367,7 +370,6 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-        
 
         [Test, Order(3)]
         [TestCase("", "PassWord43@^", "Username or Email is required!", null, 1)]
@@ -517,6 +519,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         // User with this Email already exists!
         [Test, Order(6)]
         [TestCase("invalidEmail@form", "False")]        // Not a valid email
@@ -535,6 +538,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         // User with this Name already exists!
         [Test, Order(7)]
         [TestCase("ChiragPatel", "False")]       // When Username length is less than 12 characters!!!

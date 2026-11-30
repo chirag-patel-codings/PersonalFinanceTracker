@@ -11,6 +11,7 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class CategoryController : Controller
     {
+
         private readonly ICategoryRepository _categoryRepository;
         private readonly ulong _currentUserId;
         public CategoryController(IHttpContextAccessor httpContextAccessor, ICategoryRepository categoryRepository) 
@@ -22,9 +23,9 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Index page!!!
         [Authorize]
         [HttpGet("/categories")]
-        // Index page!!!
         public IActionResult Index(string? connString)
         {
 
@@ -33,10 +34,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         [Authorize]
         [HttpPost("/categories")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         public IActionResult Index([FromBody] JsonObject payload, string? connString)
         {
 
@@ -76,10 +77,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified category record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified category record for display on screen!!!
         public IActionResult GetCategory([FromBody] dynamic getCategoryDataFor, string? connString = null)
         {
 
@@ -91,13 +92,13 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Category!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Category!!!
         public IActionResult SaveCategory([FromBody] Category category, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
 
             if (ModelState.IsValid)
             {
@@ -128,6 +129,7 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -145,5 +147,7 @@ namespace PersonalFinanceTracker.Controllers
             }
 
         }
+
     }
+
 }

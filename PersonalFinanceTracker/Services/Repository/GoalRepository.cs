@@ -21,6 +21,7 @@ namespace PersonalFinanceTracker.Services.Repository
             _factory = factory;
         }
 
+
         // Gets the total number of goal records
         public int GetTotalNoOfRecords(ulong userId, string? connString)
         {
@@ -31,6 +32,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
             return _conn.ExecuteScalar<int>(sql, new { UserId = userId });
         }
+
 
         // Gets Single Goal Record based on supplied goalId
         public Goal? GetGoalWithDetails(ulong userId, string goalId, string? connString)
@@ -62,6 +64,7 @@ namespace PersonalFinanceTracker.Services.Repository
             return goalWithDetails;
         }
 
+
         // Gets the records between a sequence of supplied 'recStartNumber' and 'recEndNumber' (On main page).
         // WOULD HAVE DETAILS AS NULL.
         public IEnumerable<Goal>? GetGoals(ulong userId, int recStartNumber, int  recEndNumber, string? connString)
@@ -81,6 +84,7 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
         }
+
 
         // Saves a goal with all of it's details
         public bool SaveGoalWithDetails(Goal goal, string? connString)
@@ -156,6 +160,7 @@ namespace PersonalFinanceTracker.Services.Repository
             return total_effected_records > 0 ? true : false;
         }
 
+
         // Deletes a Goal by supplied userId and goalId
         public bool DeleteGoal(ulong userId, string goalId, string? connString)
         {
@@ -177,6 +182,6 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-
     }
+
 }

@@ -26,13 +26,14 @@ using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext
  * The tests of this module must be run in the same order in order to get passed!!!
  * 
  */
-
 namespace PersonalFinanceTrackerTests
 {
+
     [TestFixture]
     [NonParallelizable]
     public class TransactionRuleControllerIntegrationTests : HttpTestBase
     {
+
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
@@ -49,7 +50,6 @@ namespace PersonalFinanceTrackerTests
         {
 
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -366,7 +366,6 @@ namespace PersonalFinanceTrackerTests
         [TestCase(1, "Contains Description", (byte)0, (byte)0, 0, "Transaction Contains Description Overridden", 4, "Rule has been successfully saved! And matching transaction records have been updated sucessfully!")]        // Description should be overridden...Any Amount (works same with Money In, Money Out & Exact Amount)
         [TestCase(1, "Starts With", (byte)1, (byte)0, 0, "Starts With Transaction Description Overridden", 4, "Rule has been successfully saved! And matching transaction records have been updated sucessfully!")]
         [TestCase(1, "Exact Match Description", (byte)2, (byte)0, 0, "Exact Match Description Overridden", 4, "Rule has been successfully saved! And matching transaction records have been updated sucessfully!")]
-
         public async Task TransactionRulesAddTransactionRule_AuthenticatedRequest_ReturnsOkAndCreatesNewRecord
             (int applyRule, string transactionTextToMatch, byte transactionTextMatchComparision, byte transactionAmountMatchComparision, double? transactionExactAmount, string? transactionDescriptionOverride, int expectedNoOfRecords, string expectedReponseMessage)
         {
@@ -692,7 +691,6 @@ namespace PersonalFinanceTrackerTests
         }
 
 
-        [Test, Order(10)]
         /*
          * 
          *  When an TransactionRule is deleted:
@@ -700,6 +698,7 @@ namespace PersonalFinanceTrackerTests
          *      pft_transactions_rules: A single record is deleted!
          * 
          */
+        [Test, Order(10)]
         public async Task TransactionRulesDeleteTransactionRule_AuthenticatedRequest_DeletesTransactionRuleRecord()
         {
 

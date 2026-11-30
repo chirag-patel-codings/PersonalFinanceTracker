@@ -9,7 +9,9 @@ using TransactionDataModel = PersonalFinanceTracker.Models.Transaction;
 
 namespace PersonalFinanceTracker.Services.BulkUpload
 {
-    // This class works with the database does not provide any httpServices with Plaid
+
+    // This class works with the database only does not provide any httpServices with Plaid.
+    // Inserts supplied data (from CSV or Plaid), Updates & Delete data from Plaid
     public class BulkUploadService : IBulkUploadService
     {
 
@@ -25,7 +27,6 @@ namespace PersonalFinanceTracker.Services.BulkUpload
         }
 
         
-        // Complete
         // Inserts transaction record(s) from CSV or Linked Bank Account!!!
         // transactionCategorization: 2 = CSV upload , 3 = auto (Bank) 
         public bool BulkInsertTransactions(ulong userId, IEnumerable<TransactionDataModel> transactions, string? importTemplateId, string? connString)
@@ -125,7 +126,6 @@ namespace PersonalFinanceTracker.Services.BulkUpload
         }
 
 
-        // Complete
         // Prepares the Values statement for INSERT from CSV or Linked Bank Account data!!!
         private string PrepareSQLStatementForBulkInsert(ulong userId, IEnumerable<TransactionDataModel> transactions, string? importTemplateId)
         {
@@ -220,6 +220,7 @@ namespace PersonalFinanceTracker.Services.BulkUpload
                 string? merchantName = tx.TryGetProperty("merchant_name", out var mProp) && mProp.ValueKind != JsonValueKind.Null
                     ? mProp.GetString()
                     : null;
+                
                 // Fallback to general transaction 'name' if merchant_name is null
                 string fallbackName = tx.GetProperty("name").GetString()!;
                 string description = merchantName ?? fallbackName;
@@ -265,4 +266,5 @@ namespace PersonalFinanceTracker.Services.BulkUpload
         }
 
     }
+
 }

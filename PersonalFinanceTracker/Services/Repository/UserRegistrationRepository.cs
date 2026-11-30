@@ -10,6 +10,7 @@ namespace PersonalFinanceTracker.Services.Repository
     
     public class UserRegistrationRepository : IUserRegistrationRepository
     {
+
         private readonly IDbConnection _conn;
         private readonly IDbConnectionFactory _factory;
         private readonly IEmailService _emailService;
@@ -49,6 +50,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+        
         /// <summary>
         /// This function checks if the user with the same email alredy exists.
         /// </summary>
@@ -56,6 +58,7 @@ namespace PersonalFinanceTracker.Services.Repository
         /// <returns></returns>
         public bool UserWithEmailAlreadyExists(string email, string connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -63,7 +66,9 @@ namespace PersonalFinanceTracker.Services.Repository
             int existingEmailCount = _conn.ExecuteScalar<int>(sql, new { user_email = email });
 
             return existingEmailCount > 0 ? true : false;
+
         }
+
 
         /// <summary>
         /// This function checks if the user with the same username alredy exists.
@@ -72,17 +77,26 @@ namespace PersonalFinanceTracker.Services.Repository
         /// <returns></returns>
         public bool UserWithSameUserNameExists(string userName, string connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
             string sql = "SELECT COUNT(user_user_name) FROM pft_users WHERE user_user_name = @user_name";
             int existingEmailCount = _conn.ExecuteScalar<int>(sql, new { user_name = userName });
 
             return existingEmailCount > 0 ? true : false;
+
         }
 
 
+        /// <summary>
+        /// Updates the flag for the user's email as varified
+        /// </summary>
+        /// <param name="userEmailTokenHash"></param>
+        /// <param name="connString"></param>
+        /// <returns></returns>
         public int UpdateUserEmailVarification(string userEmailTokenHash, string connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -96,8 +110,9 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
             return parameters.Get<int>("total_updated_records");
-        }
 
+        }
         
     }
+
 }

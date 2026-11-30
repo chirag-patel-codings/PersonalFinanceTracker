@@ -99,7 +99,8 @@
                 </aside>
             }
         }
-                <!-- Center Flexible Main Body -->
+        
+        <!-- Center Flexible Main Body -->
         <main class="document-body">
             <div class="container">
                 <main role="main" class="pb-3">
@@ -149,7 +150,7 @@
                 }
             });
 
-            // 3. Cleanup reload flags on successful load
+            // Cleanup reload flags on successful load
             if (performance.navigation && performance.navigation.type === 1) {
                 sessionStorage.removeItem('is_reloading');
             }

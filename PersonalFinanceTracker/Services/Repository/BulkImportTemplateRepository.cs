@@ -11,6 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace PersonalFinanceTracker.Services.Repository
 {
+    
     public class BulkImportTemplateRepository : IBulkImportTemplateRepository
     {
         
@@ -37,6 +38,7 @@ namespace PersonalFinanceTracker.Services.Repository
                           );
 
         }
+
 
         // Gets all the template names for the supplied userId
         public IEnumerable<string>? GetBulkImportTemplateNames(ulong userId, string? connString)
@@ -85,6 +87,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+
         // Deletes a BulkImport by supplied userId and importTemplateName
         public bool DeleteBulkImportTemplate(ulong userId, string importTemplateName, string? connString)
         {
@@ -106,7 +109,6 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
-
-
     }
+
 }

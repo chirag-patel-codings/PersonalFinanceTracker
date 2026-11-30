@@ -31,6 +31,7 @@ namespace PersonalFinanceTrackerTests
     [NonParallelizable]
     public class RecurringControllerIntegrationTests : HttpTestBase
     {
+
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
@@ -38,11 +39,12 @@ namespace PersonalFinanceTrackerTests
         private Recurring? _recurringRecord = null;
         IDbConnection _tempConnection;
 
+
         [SetUp]
         public void Setup()
         {
+            
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -76,7 +78,6 @@ namespace PersonalFinanceTrackerTests
 
             }
 
-
             // Initialize the WebApplicationFactory with the fetched user ID
             _factory = new CustomWithConfigurationWebApplicationFactory(_userId);
 
@@ -85,9 +86,11 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         [TearDown]
         public void TearDown()
         {
+
             _tempConnection?.Close();
             _tempConnection?.Dispose();
 
@@ -287,7 +290,6 @@ namespace PersonalFinanceTrackerTests
         // CategoryId
         [TestCase("", null, null, "Dummy Test Recurring Description", 234.56, "123", "", null, null, (byte)1, null, (byte)1, (byte)1, null, 400, "CategoryId", "Please provide category id!")]
         [TestCase(null, null, null, "Dummy Test Recurring Description", 234.56, "123", "", null, null, (byte)1, null, (byte)1, (byte)1, null, 400, "CategoryId", "Please provide category id!")]
-
         public async Task RecurringsSaveRecurring_AuthenticatedRequest_ReturnsBadRequestForModelValidationErrors
             (string? recurringId, ulong? userId, DateOnly? recurringNextDate, string recurringDescription, double recurringAmount, string accountId, string categoryId, string? goalId, string? tagId, byte transactionCategorization, int? transactionRepeatId, byte isTransactionRepeatActive, byte transactionRepeatInterval, DateOnly? transactionRepeatEndDate, int expectedStatusCode, string failedValidationPropertyName, string? expectedErrorMessage)
         {
@@ -358,6 +360,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
+        
         [Test, Order(6)]
         public async Task RecurringsAddRecurring_AuthenticatedRequest_ReturnsOkAndCreatesNewRecord()
         {
@@ -407,8 +410,8 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-        // Category from "Income" to "Expense" or vise-a-versa, is not checked in the middle layer as already been checked by the UI.
 
+        // Category from "Income" to "Expense" or vise-a-versa, is not checked in the middle layer as already been checked by the UI.
         [Test, Order(7)]
         public async Task RecurringsUpdateRecurring_AuthenticatedRequest_ReturnsOkAndUpdatesRecord()
         {
@@ -541,7 +544,7 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-        [Test, Order(9)]
+        
         /*
          *  
          *  When a recurring record is deleted:
@@ -554,7 +557,8 @@ namespace PersonalFinanceTrackerTests
          *      
          *  
          */
-        [TestCase(true, false)]    // 1st test
+        [Test, Order(9)]
+        [TestCase(true, false)]     // 1st test
         [TestCase(false, false)]
         [TestCase(false, false)]
         [TestCase(false, false)]
@@ -659,8 +663,6 @@ namespace PersonalFinanceTrackerTests
 
         }
 
-
     }
 
 }
-

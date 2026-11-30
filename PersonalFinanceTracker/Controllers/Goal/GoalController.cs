@@ -11,6 +11,7 @@ namespace PersonalFinanceTracker.Controllers
 {
     public class GoalController : Controller
     {
+
         private readonly IGoalRepository _goalRepository;
         private readonly ulong _currentUserId;
         public GoalController(IHttpContextAccessor httpContextAccessor, IGoalRepository goalRepository) 
@@ -22,9 +23,9 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Index page!!!
         [Authorize]
         [HttpGet("/goals")]
-        // Index page!!!
         public IActionResult Index(string? connString)
         {
 
@@ -33,10 +34,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         [Authorize]
         [HttpPost("/goals")]
         [ValidateAntiForgeryToken]
-        // Returns the records between the RecordStartNumber and RecordEndNumber from a 'Post' request...Subsequent after Index page!!1
         public IActionResult Index([FromBody] JsonObject payload, string? connString)
         {
 
@@ -89,10 +90,10 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Gets the specified goal record for display on screen!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Gets the specified goal record for display on screen!!!
         public IActionResult GetGoal([FromBody] dynamic getGoalDataFor, string? connString = null)
         {
 
@@ -104,13 +105,13 @@ namespace PersonalFinanceTracker.Controllers
         }
 
 
+        // Update or Add New Goal With Details!!!
+        // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        // Update or Add New Goal With Details!!!
         public IActionResult SaveGoal([FromBody] Goal goal, string? connString = null)
         {
-            // PAGINATION  TO BE  DONE  FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
             
             if (ModelState.IsValid)
             {
@@ -133,6 +134,8 @@ namespace PersonalFinanceTracker.Controllers
 
         }
 
+
+        // Delete goal record
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -150,5 +153,7 @@ namespace PersonalFinanceTracker.Controllers
             }
 
         }
+
     }
+
 }

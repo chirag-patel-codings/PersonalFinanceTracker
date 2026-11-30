@@ -8,6 +8,7 @@ namespace PersonalFinanceTracker.Services.Contracts
 {
     public interface ITransactionRepository
     {
+
         public int GetTotalNoOfRecords(ulong userId, TransactionFilter transactionQueryFilter, string? connString);
         public Transaction? GetTransaction(ulong userId, string transactionId, string? connString);
         public IEnumerable<Transaction>? GetTransactions(ulong userId, TransactionFilter transactionQueryFilter, int recStartNumber, int recEndNumber, string? connString);

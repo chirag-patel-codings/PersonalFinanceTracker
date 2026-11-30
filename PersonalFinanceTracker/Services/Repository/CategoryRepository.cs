@@ -53,9 +53,11 @@ namespace PersonalFinanceTracker.Services.Repository
             return _conn.QuerySingle<Category>(sql, new { UserId = userId, CategoryId = ulong.Parse(categoryId) });
         }
 
+
         // Gets the records between a sequence of supplied 'recStartNumber' and 'recEndNumber'
         public IEnumerable<Category>? GetCategories(ulong userId, int recStartNumber, int  recEndNumber, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -72,6 +74,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
         
+
         // Saves a single category record
         public bool SaveCategory(Category category, string? connString)
         {
@@ -97,6 +100,7 @@ namespace PersonalFinanceTracker.Services.Repository
             return parameters.Get<int>("total_effected_records") > 0 ? true : false;
 
         }
+
 
         // Checks if there are any invalid transactions records for the category type
         public bool CheckInvalidTransactionsExists(ulong userId, string categoryId, sbyte categoryType, string? connString)
@@ -125,6 +129,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+
         // Deletes a Category by supplied userId and categoryId
         public bool DeleteCategory(ulong userId, string categoryId, string? connString)
         {
@@ -146,6 +151,7 @@ namespace PersonalFinanceTracker.Services.Repository
 
         }
 
+
         // Returns a list of all standardize Categories
         public IEnumerable<StandardCategories> GetStandardCategories(ulong userId, string? connString)
         {
@@ -157,8 +163,6 @@ namespace PersonalFinanceTracker.Services.Repository
             return _conn.Query<StandardCategories>(sql, new { UserId = userId });
 
         }
-
-        
 
     }
 }

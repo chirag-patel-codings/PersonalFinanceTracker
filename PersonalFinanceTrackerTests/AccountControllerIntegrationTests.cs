@@ -90,6 +90,7 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+
         // [OneTimeTearDown]
         [TearDown]
         public void TearDown()
@@ -186,6 +187,7 @@ namespace PersonalFinanceTrackerTests
         [Test, Order(3)]
         public async Task AccountsIndexGet_AuthenticatedRequest_ReturnsOkAndValidPayload()
         {
+
             // Act - Sends a real HTTP GET request through Program.cs, middleware, and controllers
             var response = await _client.GetAsync("/accounts");
 
@@ -205,6 +207,7 @@ namespace PersonalFinanceTrackerTests
         public async Task AccountsIndexPost_AuthenticatedRequest_ReturnsOkAndValidPayload
             (bool isFirstRequest)
         {
+            
             // ARRANGE
             var (token, cookie) = await GetAntiforgeryTokensAsync(_factory, _userId);
 
@@ -463,7 +466,6 @@ namespace PersonalFinanceTrackerTests
         }
 
 
-        [Test, Order(9)]
         /*
          * 
          *  When an Account is deleted:
@@ -475,6 +477,7 @@ namespace PersonalFinanceTrackerTests
          *      pft_accounts: Records are deleted! 
          * 
          */
+        [Test, Order(9)]
         public async Task AccountsDeleteAccount_AuthenticatedRequest_DeletesAccountRecord()
         {
 

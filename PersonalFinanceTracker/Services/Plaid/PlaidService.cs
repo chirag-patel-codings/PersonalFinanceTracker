@@ -21,7 +21,6 @@ namespace PersonalFinanceTracker.Services.Plaid
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IBulkUploadService _bulkUploadService;
         private readonly IConfiguration _config;
-
         private readonly IAccountRepository _accountRepository;
 
         public PlaidService(IDbConnectionFactory factory, IHttpClientFactory httpClientFactory, IAccountRepository accountRepository, IBulkUploadService bulkUploadService, IConfiguration config) 
@@ -32,6 +31,7 @@ namespace PersonalFinanceTracker.Services.Plaid
             _bulkUploadService = bulkUploadService;
             _config = config;
         }
+
 
         // (Acts for the Linked Accounts created at the same time - (they will have same plaid-access-token & plaid-item-id)):
         // dataMode 
@@ -199,7 +199,7 @@ namespace PersonalFinanceTracker.Services.Plaid
         }
 
 
-        // Performs the plaid's account details up-to-date in database.
+        // Performs confirmation of the plaid's account details up-to-date in database.
         public void PlaidAccountReconsilation(ulong userId, string plaidItemId, string plaidInstitutionId, string plaidAccountId, string plaidAccountName, string plaidAccountMask, string accountTypeText, string plaidAccountSubtype, string? connString)
         {
 
@@ -298,11 +298,13 @@ namespace PersonalFinanceTracker.Services.Plaid
             };
 
             var response = await client.PostAsJsonAsync("/item/remove", payload);
+
             return response.IsSuccessStatusCode;
+
         }
 
 
-        // Save or update the "Account Details" + "Permanent Access Token" from Plaid!
+        // Retrieve the "Account Details" + "Permanent Access Token" from Plaid and Save or update in the database!
         public async Task<IActionResult> SaveAccountDetailsFromPlaid(ulong userId, string plaidPublicTemporaryTokenValue, string dataMode, string? connString = null)
         {
 
@@ -495,6 +497,7 @@ namespace PersonalFinanceTracker.Services.Plaid
         // Gets the account type id
         public int GetAccountTypeId(string accountTypeName, string? connString)
         {
+
             connString = connString ?? "pft_con_str";
             IDbConnection _conn = _factory.GetDBConnection(connString);
 
@@ -543,6 +546,7 @@ namespace PersonalFinanceTracker.Services.Plaid
                         }
 
                     }
+
                 }
 
             }
@@ -553,6 +557,7 @@ namespace PersonalFinanceTracker.Services.Plaid
         // Gets details from Plaid for the accounts under the same Plaid's PermanentExchangeToken 
         private async Task<JsonElement?> GetPlaidAccountsDetails(string plaidPermanentExchangeToken)
         {
+
             var client = _httpClientFactory.CreateClient();
             client.BaseAddress = new Uri(_config["Plaid:BaseURI"]); // Switch to production when live
 
@@ -575,6 +580,7 @@ namespace PersonalFinanceTracker.Services.Plaid
             {
                 return null;
             }
+
         }
 
 
@@ -683,8 +689,9 @@ namespace PersonalFinanceTracker.Services.Plaid
             {
                 throw new Exception($"Plaid sync failed: {ex.Message}");
             }
+        
         }
 
-
     }
+
 }

@@ -16,13 +16,14 @@ namespace PersonalFinanceTracker.Services.Communications
         private readonly IConfiguration _config;
         private readonly ILogger<EmailService> _logger;
         
-
         public EmailService(IConfiguration config, ILogger<EmailService> logger)
         {
             _config = config;
             _logger = logger;
         }
 
+
+        // Sends verification email to the user's email address after registration
         public bool SendEmail(string recipientEmail, string userName, int emailFor, string verificationLink)
         {
 
@@ -60,13 +61,16 @@ namespace PersonalFinanceTracker.Services.Communications
                 }
 
             }
+
             return true;
 
         }
 
 
+        // Generates the email subject and body for email message!
         public (string emailSubject, string emailBody) GenerateEmailSubjectAndBodyMessage(int emailFor)
         {
+
             string emailSubject ="", emailBody="";
 
             switch (emailFor)
@@ -82,7 +86,9 @@ namespace PersonalFinanceTracker.Services.Communications
             }
 
             return (emailSubject, emailBody);
+
         }
+
 
         // GENERATES THE UNIQUE 255 BYTES & ITS FIXED-LENGTH REVERSE-PROOF HASH
         public (string OriginalBase64, string HashToStore) GenerateTokenAndHash()
@@ -103,12 +109,13 @@ namespace PersonalFinanceTracker.Services.Communications
 
             return (publicTokenForUser, hashToStoreInDb);
 
-
         }
+
 
         // COMPARES AND VERIFY THE RECEIVED BYTES AGAINST THE DATABASE VALUE
         public string GenerateHashFromToken(string receivedPublicToken)
         {
+
             // Reverse the URL replacements back to standard Base64
             string incomingBase64 = receivedPublicToken
                 .Replace("-", "+")
@@ -136,4 +143,5 @@ namespace PersonalFinanceTracker.Services.Communications
         }
 
     }
+
 }

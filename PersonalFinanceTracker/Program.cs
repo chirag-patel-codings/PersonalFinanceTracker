@@ -4,18 +4,19 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using MySql.Data.MySqlClient;
 using PersonalFinanceTracker.Contracts;
 using PersonalFinanceTracker.Models.Authentication;
+using PersonalFinanceTracker.Services.BulkUpload;
 using PersonalFinanceTracker.Services.Communications;
 using PersonalFinanceTracker.Services.Contracts;
-using PersonalFinanceTracker.Services.Repository;
+using PersonalFinanceTracker.Services.CSVUpload;
 using PersonalFinanceTracker.Services.Handler;
+using PersonalFinanceTracker.Services.Plaid;
+using PersonalFinanceTracker.Services.Repository;
+using PersonalFinanceTracker.Services.TransactionRules;
 using Serilog;
+using Syncfusion.EJ2.Spreadsheet;
 using System.Data;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using PersonalFinanceTracker.Services.TransactionRules;
-using PersonalFinanceTracker.Services.CSVUpload;
-using PersonalFinanceTracker.Services.BulkUpload;
-using PersonalFinanceTracker.Services.Plaid;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,7 +32,7 @@ string logPath = string.IsNullOrEmpty(homeDirectory)
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Error() // Only track Errors and Critical crashes
     .WriteTo.File(
-        path: logPath, // <--- FIXED: using the variable we just created above!
+        path: logPath, 
         rollingInterval: RollingInterval.Day, // Creates a new file every day (app-errors-20260618.txt)
         outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"
     )
@@ -100,8 +101,6 @@ builder.Services.AddTransient<IBulkUploadService, BulkUploadService>();
 builder.Services.AddTransient<IPlaidService, PlaidService>();
 
 
-// Custom Code ENDS -- Here...
-
 // Adding Authenication/Authorization Cookies (for log-in functionality)!!!
 builder.Services.AddAuthentication();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -125,22 +124,29 @@ app.UseExceptionHandler("/Error");
 // Catch 404 (Not Found) or 403 (Forbidden) errors and send them to the same controller
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
+// tells the browser that the application must only be accessed via secure HTTPS connections, never insecure HTTP
 app.UseHsts();
 
+// automatically redirects incoming HTTP requests to HTTPS
 app.UseHttpsRedirection();
 
+// core job is to examine incoming HTTP requests and figure out which endpoint
+// (such as a controller action, Razor Page, or Minimal API route) should handle them
 app.UseRouting();
 
-// Add CORS into the HTTP pipeline (MUST be before MapControllers)
+// Add CORS into the HTTP pipeline. Uses the above configuration for CORS. (MUST be before MapControllers)
 app.UseCors("AllowAllPolicy");
 
 // Required for Authentication and Authorization!!!
 app.UseAuthentication();
 app.UseAuthorization();
 
+// serves static files like CSS, JavaScript, and images (typically stored in wwwroot)
+// with advanced performance enhancements built right in.
 app.MapStaticAssets();
 
-
+// defines convention-based routing for MVC. 
+// tells the framework how to map incoming URL paths to specific controllers and actions when using traditional MVC views
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
@@ -159,6 +165,6 @@ CSVFileService.FolderContentRootPath = app.Services.GetRequiredService<IWebHostE
 app.Run();
 
 
-
-// To let WebApplicationFactory<Program> access it from test project (as 'Program' class is partial internally from .net version 6 onwards!!!)
+// To let WebApplicationFactory<Program> access it from test project
+// (as 'Program' class is partial internally from .net version 6 onwards!!!)
 public partial class Program { }

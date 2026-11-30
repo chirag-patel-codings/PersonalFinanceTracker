@@ -5,8 +5,11 @@ using System.Data;
 
 namespace PersonalFinanceTracker.Services.Repository
 {
+
+    // Creates a new connection, provides the existing open connection or disposes the existing open connection.
     public class DbConnectionFactory : IDbConnectionFactory, IDisposable
     {
+
         private readonly IConfiguration _config;
         private IDbConnection _activeConnection;
 
@@ -14,6 +17,7 @@ namespace PersonalFinanceTracker.Services.Repository
         {
             _config = config;
         }
+
 
         public IDbConnection GetDBConnection(string connectionName = "pft_con_str")
         {
@@ -40,4 +44,5 @@ namespace PersonalFinanceTracker.Services.Repository
         }
         
     }
+
 }

@@ -14,6 +14,5 @@ namespace PersonalFinanceTracker.Services.Contracts
         public bool DeleteRecurring(ulong userId, string transactionRecurringId, bool deleteSeries, string? connString);
         // public IEnumerable<ListOptionStringId> GetSelectOptionsDataFor(ulong userId, string selectFor, string? connString);
 
-
     }
 }

@@ -38,6 +38,7 @@ namespace PersonalFinanceTrackerTests
         private Category? _categoryRecord = null;
         IDbConnection _tempConnection;
 
+
         [SetUp]
         public void Setup()
         {
@@ -98,6 +99,7 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+        
         [TearDown]
         public void TearDown()
         {
@@ -268,7 +270,6 @@ namespace PersonalFinanceTrackerTests
 
 
         [Test, Order(5)]
-        
         // StandardCategoryId
         [TestCase("", null, null, 1, "From_Test_Category_Name", "From_Test_Category_Description", "#ffffff", 201, 400, "StandardCategoryId", "Please provide standard category!")]
         [TestCase(null, null, null, 1, "From_Test_Category_Name", "From_Test_Category_Description", "#ffffff", 201, 400, "StandardCategoryId", "Please provide standard category!")]
@@ -290,7 +291,6 @@ namespace PersonalFinanceTrackerTests
         // CategoryColor
         [TestCase("", null, "123", 1, "From_Test_Category_Name", "From_Test_Category_Description", "#fffffffffffffffffffffffffffffffffffffffffffffffffff", 201, 400, "CategoryColor", "Category color should not be more than 50 characters long!")]
         [TestCase(null, null, "123", 1, "From_Test_Category_Name", "From_Test_Category_Description", "#fffffffffffffffffffffffffffffffffffffffffffffffffff", 201, 400, "CategoryColor", "Category color should not be more than 50 characters long!")]
-        
         public async Task CategorysSaveCategory_AuthenticatedRequest_ReturnsBadRequestForModelValidationErrors
             (string? categoryId, ulong? userId, string? standardCategoryId, sbyte categoryType, string categoryName, string? categoryDescription, string? categoryColor, int categoryDisplayOrder, int expectedStatusCode, string failedValidationPropertyName, string? expectedErrorMessage)
         {
@@ -563,7 +563,6 @@ namespace PersonalFinanceTrackerTests
         }
 
 
-        [Test, Order(10)]
         /*
          *  
          *  When a category is deleted:
@@ -575,6 +574,7 @@ namespace PersonalFinanceTrackerTests
          *  pft_categories: records are deleted!
          *  
          */
+        [Test, Order(10)]
         public async Task CategorysDeleteCategory_AuthenticatedRequest_DeletesCategoryRecord()
         {
 

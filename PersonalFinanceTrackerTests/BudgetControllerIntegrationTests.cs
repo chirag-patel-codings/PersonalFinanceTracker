@@ -31,6 +31,7 @@ using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext
  */
 namespace PersonalFinanceTrackerTests
 {
+
     [TestFixture]
     [NonParallelizable]
     public class BudgetControllerIntegrationTests : HttpTestBase
@@ -38,20 +39,17 @@ namespace PersonalFinanceTrackerTests
         private CustomWithConfigurationWebApplicationFactory _factory;
         private HttpClient _client;
         private string _userId;
-
         private string _educationCategoryIdForUser;
-
         private string _budgetIdForEducationCategoryIdForUser;
-
         private Budget? _budgetSettingsRecord = null;
         private BudgetDetails? _budgetDetailsRecord = null;
         IDbConnection _tempConnection;
+
 
         [SetUp]
         public void Setup()
         {
             // (Instantiate a standalone connection factory just for this lookup)
-
             // Load the test configuration
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(TestContext.CurrentContext.TestDirectory)
@@ -121,6 +119,7 @@ namespace PersonalFinanceTrackerTests
             
         }
 
+        
         [TearDown]
         public void TearDown()
         {

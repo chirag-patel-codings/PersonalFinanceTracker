@@ -18,6 +18,7 @@ namespace PersonalFinanceTracker.Services.Repository
             _factory = factory;
         }
 
+
         /// <summary>
         /// This function returns the user log-in and currency details with user_id based on supplied username or email
         /// </summary>
@@ -48,5 +49,6 @@ namespace PersonalFinanceTracker.Services.Repository
 
             return userLogInDetails;
         }
+    
     }
 }

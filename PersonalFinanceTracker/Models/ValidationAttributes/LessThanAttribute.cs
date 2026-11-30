@@ -3,6 +3,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PersonalFinanceTracker.Models.ValidationAttributes
 {
+
+    // Validates the start date value must be earlier than end date
     [AttributeUsage(AttributeTargets.Property)]
     public class LessThanAttribute : ValidationAttribute
     {
@@ -42,6 +44,7 @@ namespace PersonalFinanceTracker.Models.ValidationAttributes
             }
 
             return ValidationResult.Success;
+
         }
 
         

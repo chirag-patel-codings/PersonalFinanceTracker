@@ -15,16 +15,19 @@ using System.Text.Json;
 
 namespace PersonalFinanceTrackerTests
 {
+
     public class TestAuthHandlerOptions : AuthenticationSchemeOptions
     {
         public string UserId { get; set; } = string.Empty;
     }
+
 
     // server-side configuration running inside the in-memory test server host.
     // Simulates how production server would handle authentication, middleware, and dependency injection,
     // but it is isolated safely inside test project so don't have to touch production Program.cs.
     public class CustomWithConfigurationWebApplicationFactory : WebApplicationFactory<Program>
     {
+
         // Expose the dynamic test user ID publicly
         public string TestUserId { get; }
 
@@ -66,6 +69,7 @@ namespace PersonalFinanceTrackerTests
             });
         }
 
+
         // Called when controller's action is called (To Authenticate the request)
         private class TestAuthHandler : AuthenticationHandler<AuthenticationSchemeOptions>
         {
@@ -88,7 +92,7 @@ namespace PersonalFinanceTrackerTests
                     // IF AN AUTHORIZED REQUEST
                     // Dynamically grab the factory from the request's service provider
                     var factory = Context.RequestServices.GetRequiredService<CustomWithConfigurationWebApplicationFactory>();
-                    var userId = factory.TestUserId; // Your 19-digit user ID!
+                    var userId = factory.TestUserId; // 19-digit user ID!
 
                     var claims = new[]
                     {
@@ -113,9 +117,6 @@ namespace PersonalFinanceTrackerTests
             }
 
         }
-    
-        
 
     }
 }
-

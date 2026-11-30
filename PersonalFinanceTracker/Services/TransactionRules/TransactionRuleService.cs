@@ -24,6 +24,7 @@ namespace PersonalFinanceTracker.Services.TransactionRules
             _transactionRulesRepository = transactionRulesRepository;
         }
 
+
         // Applies a single rule as per rule matching criteria!
         // If user creates/executes a single rule, then this function can be used.
         private (bool isRuleApplied, TransactionDataModel transaction) ApplyRuleValues(TransactionRule transactionRule, TransactionDataModel transaction)
@@ -84,7 +85,8 @@ namespace PersonalFinanceTracker.Services.TransactionRules
             
         }
 
-        // Complete -- returns true if rule applied!!!
+
+        // Returns true if rule applied!!!
         // Applies the single rule to the single transaction record
         public (bool isRuleApplied, TransactionDataModel transaction) ApplyRuleToTransaction(ulong userId, TransactionDataModel transaction, TransactionRule transactionRule, string? connString)
         {
@@ -101,7 +103,6 @@ namespace PersonalFinanceTracker.Services.TransactionRules
         }
 
 
-        // Complete
         // Apply all the rules for their matching transactions records!
         // If there is any bulk upload, this function will be used!!
         public (bool isRuleApplied, TransactionDataModel transaction) ApplyAllRulesToTransaction(ulong userId, TransactionDataModel transaction, string? connString)
@@ -136,6 +137,6 @@ namespace PersonalFinanceTracker.Services.TransactionRules
 
         }
 
-
     }
+
 }
