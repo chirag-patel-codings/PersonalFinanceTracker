@@ -74,6 +74,7 @@ namespace PersonalFinanceTracker.Controllers.Authentication
         /// <param name="connString">null: for production environment and will be provided for test environment.</param>
         /// <returns></returns>
         [HttpPost("login")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(SessionUser userLogInDetails, string? connString)
         {
 
