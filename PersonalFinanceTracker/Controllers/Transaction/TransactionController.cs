@@ -303,7 +303,6 @@ namespace PersonalFinanceTracker.Controllers
 
 
         // Update or Add New BulkImportTemplate!!!
-        // PAGINATION  TO BE  DONE FROM UI AFTER INSERT/SAVE SUCCESS!!! NOT BY THIS CONTROLLER ACTION!!!
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
