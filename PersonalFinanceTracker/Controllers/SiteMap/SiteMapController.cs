@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text;
 
+
+[AllowAnonymous]
 public class SitemapController : Controller
 {
 
