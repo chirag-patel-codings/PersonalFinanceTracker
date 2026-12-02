@@ -58,6 +58,7 @@ body {
     line-height: 1;
     font-size: 1.5em;
     color: #634FA2;
+    cursor: pointer;
 }
 
 .material-symbols-outlined-panel-pill {
