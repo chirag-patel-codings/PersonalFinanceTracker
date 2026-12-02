@@ -99,9 +99,15 @@ const renderCategoryWiseExpenseChart = function (rawData) {
 // Bar (Grouped Column) Chart: Function to render the Income vs Expense chart
 const renderIncomeExpenseChart = function(rawData) {
 
+    // Sanitize rawData: convert amount strings into proper numbers
+    const processedData = rawData.map(item => ({
+        ...item,
+        amount: parseFloat(item.amount) || 0
+    }));
+
     // Filter helper for Category ("Income" vs "Expense")
     const filterByCategory = (category) =>
-        rawData.filter(item => item.category === category);
+        processedData.filter(item => item.category === category);
 
     const chart = new ej.charts.Chart({
         theme: 'Bootstrap5',
